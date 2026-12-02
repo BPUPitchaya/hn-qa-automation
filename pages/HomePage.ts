@@ -1,4 +1,5 @@
 import { Page, Locator } from '@playwright/test';
+import { gotoWithRateLimitRetry } from './navigate';
 
 export class HomePage {
   readonly page: Page;
@@ -15,7 +16,7 @@ export class HomePage {
   }
 
   async goto() {
-    await this.page.goto('/');
+    await gotoWithRateLimitRetry(this.page, '/');
   }
 
   async storyCount(): Promise<number> {

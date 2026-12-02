@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { gotoWithRateLimitRetry } from '../pages/navigate';
 
 // Each of these sections renders the same tr.athing / titleline structure as
 // the front page, so we just assert each section loads its own distinct item set.
@@ -11,7 +12,7 @@ const sections: { name: string; path: string }[] = [
 
 for (const section of sections) {
   test(`${section.name} section renders its own item list`, async ({ page }) => {
-    await page.goto(section.path);
+    await gotoWithRateLimitRetry(page, section.path);
 
     const rows = page.locator('tr.athing');
     await expect(rows.first()).toBeVisible();

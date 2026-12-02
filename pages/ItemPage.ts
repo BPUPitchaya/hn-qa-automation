@@ -1,4 +1,5 @@
 import { Page, Locator } from '@playwright/test';
+import { gotoWithRateLimitRetry } from './navigate';
 
 export class ItemPage {
   readonly page: Page;
@@ -18,7 +19,7 @@ export class ItemPage {
   }
 
   async goto(id: string) {
-    await this.page.goto(`/item?id=${id}`);
+    await gotoWithRateLimitRetry(this.page, `/item?id=${id}`);
   }
 
   async commentCount(): Promise<number> {

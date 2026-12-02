@@ -1,0 +1,7 @@
+{
+  "tool_name": "Bash",
+  "tool_input_preview": "{\"command\":\"gh repo create hn-qa-automation --public --source=. --remote=origin --push 2>&1\",\"timeout\":60000,\"description\":\"Create public GitHub repo and push main branch\"}",
+  "error": "Exit code 1\nhttps://github.com/BPUPitchaya/hn-qa-automation\nTo https://github.com/BPUPitchaya/hn-qa-automation.git\n ! [remote rejected] HEAD -> main (refusing to allow an OAuth App to create or update workflow `.github/workflows/playwright.yml` without `workflow` scope)\nerror: failed to push some refs to 'https://github.com/BPUPitchaya/hn-qa-automation.git'\nfailed to run git: exit status 1",
+  "timestamp": "2026-12-02T02:48:33.801Z",
+  "retry_count": 1
+}

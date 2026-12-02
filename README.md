@@ -1,6 +1,6 @@
 # hn-qa-automation
 
-[![Playwright Tests](https://github.com/<your-github-username>/hn-qa-automation/actions/workflows/playwright.yml/badge.svg)](https://github.com/<your-github-username>/hn-qa-automation/actions/workflows/playwright.yml)
+[![Playwright Tests](https://github.com/BPUPitchaya/hn-qa-automation/actions/workflows/playwright.yml/badge.svg)](https://github.com/BPUPitchaya/hn-qa-automation/actions/workflows/playwright.yml)
 
 End-to-end test suite for [Hacker News](https://news.ycombinator.com) (news.ycombinator.com), built with [Playwright](https://playwright.dev) and run on every push/PR via GitHub Actions.
 

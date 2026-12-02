@@ -1,0 +1,17 @@
+{
+  "name": "hn-qa-automation",
+  "version": "1.0.0",
+  "description": "Playwright end-to-end test suite for Hacker News (news.ycombinator.com), with GitHub Actions CI.",
+  "main": "index.js",
+  "scripts": {
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "report": "playwright show-report"
+  },
+  "keywords": ["playwright", "qa", "automation", "e2e", "testing", "ci-cd"],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@playwright/test": "^1.65.2"
+  }
+}

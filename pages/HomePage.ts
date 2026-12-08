@@ -41,7 +41,8 @@ export class HomePage {
   }
 
   async clickMore() {
-    await this.moreLink.click();
+    const href = await this.moreLink.getAttribute('href');
+    await gotoWithRateLimitRetry(this.page, href!);
   }
 
   navLink(name: string): Locator {

@@ -3,12 +3,13 @@ import { HomePage } from '../pages/HomePage';
 import { ItemPage } from '../pages/ItemPage';
 
 test.describe('Item / comments page', () => {
-  test('opening a story from the front page navigates to its item/comments page', async ({ page }) => {
+  test('opening a story from the front page navigates to its item/comments page', async ({
+    page,
+  }) => {
     const home = new HomePage(page);
     await home.goto();
 
-    const href = await home.commentsLink(0).getAttribute('href');
-    expect(href).toBeTruthy();
+    await expect(home.commentsLink(0)).toHaveAttribute('href', /.+/);
 
     await home.commentsLink(0).click();
     await expect(page).toHaveURL(/item\?id=\d+/);

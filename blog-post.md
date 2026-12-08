@@ -8,7 +8,7 @@ That constraint, plus the total absence of test hooks, ended up teaching more ab
 
 ## Why pick a site you don't control
 
-Hacker News is table-based HTML. No `data-testid`, no `aria-label` conveniences, no component boundaries to hook into. Every element has to be found through its structural position — a `<tr class="athing">` here, a sibling row there. This is a much better simulation of the kind of legacy internal tool or server-rendered product you'll actually be asked to test in a real job than a demo site that was built *for* automation practice in the first place.
+Hacker News is table-based HTML. No `data-testid`, no `aria-label` conveniences, no component boundaries to hook into. Every element has to be found through its structural position — a `<tr class="athing">` here, a sibling row there. This is a much better simulation of the kind of legacy internal tool or server-rendered product you'll actually be asked to test in a real job than a demo site that was built _for_ automation practice in the first place.
 
 The read-only constraint matters too, and not just ethically. It forces a specific kind of test design: you can never assert on the one true state of the page, because you're not allowed to put the page into a state. You only get to observe whatever's there right now.
 
@@ -50,7 +50,11 @@ workers: process.env.CI ? 1 : undefined,
 Local development stays parallel, since a developer's own residential IP doesn't trip the same limit the way a shared CI runner does. Second, as defense-in-depth, a shared navigation helper detects that specific rate-limit page and retries with backoff:
 
 ```ts
-export async function gotoWithRateLimitRetry(page: Page, url: string, maxAttempts = 4): Promise<void> {
+export async function gotoWithRateLimitRetry(
+  page: Page,
+  url: string,
+  maxAttempts = 4,
+): Promise<void> {
   for (let attempt = 1; attempt <= maxAttempts; attempt++) {
     await page.goto(url);
     const limited = await page.getByText(RATE_LIMIT_TEXT).count();
@@ -90,4 +94,4 @@ I'm not sure yet whether this is worth turning into something more packaged — 
 
 ---
 
-*The full suite — specs, page objects, and the CI config referenced above — is open source: [github.com/BPUPitchaya/hn-qa-automation](https://github.com/BPUPitchaya/hn-qa-automation).*
+_The full suite — specs, page objects, and the CI config referenced above — is open source: [github.com/BPUPitchaya/hn-qa-automation](https://github.com/BPUPitchaya/hn-qa-automation)._
